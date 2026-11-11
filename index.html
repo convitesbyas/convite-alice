@@ -1,0 +1,72 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#18032f"><title>Alice • 8 anos | Missão Espacial</title><meta property="og:title" content="🚀 Missão especial: Alice, 8 anos!"><meta property="og:description" content="Shhh! Uma festa surpresa está sendo preparada. Abra seu convite e explore os planetas!"><style>
+#customEnvelope{display:none!important}
+.envelope{left:50%;top:45%;width:46%;height:54%;transform:translate(-50%,-50%);background:transparent!important;box-shadow:none!important;border:0!important}.envelope::before,.envelope .seal,.envelope #customEnvelope{display:none!important}
+#openingVideo{object-fit:cover!important}#introBackdrop{object-fit:cover!important}
+.envelope .seal{display:none!important}
+#intro .heading,#intro .hint{display:none!important}
+
+body{background:#100322}.envelope{background:linear-gradient(145deg,#ffd0eb,#e963b4)}.landing{background:radial-gradient(circle,#100322,#110520 80%)}
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#100322;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}body{display:grid;place-items:center;min-height:100dvh}.app{position:relative;width:min(100vw,calc(100dvh * .5625));aspect-ratio:9/16;background:radial-gradient(circle at 50% 35%,#7226a0,#19042f 65%,#08011a);overflow:hidden;box-shadow:0 0 55px #0009}.screen{position:absolute;inset:0;display:none}.screen.active{display:block;animation:appear .3s ease}@keyframes appear{from{opacity:0}to{opacity:1}}.art{display:block;width:100%;height:100%;object-fit:fill}.hit{position:absolute;border:0;background:transparent;cursor:pointer;touch-action:manipulation}.hit:focus-visible{outline:3px solid #ffcf5c;border-radius:20px;background:#ffffff22}.back{left:2%;top:2%;width:12%;height:7%;border-radius:50%;background:#4b186bdc;border:2px solid #ffcf69;color:white;font-size:25px;z-index:3}.back:before{content:"‹"}.topbar{position:absolute;top:1%;right:2%;display:flex;gap:6px;z-index:4}.small{border:1px solid #ffc65c;border-radius:100px;background:#3a105bdc;color:white;padding:7px 11px;font-size:12px;cursor:pointer}.landing{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;text-align:center;padding:25px;background:radial-gradient(circle,#69218b,#1c0736 70%)}.stars{position:absolute;inset:0;background-image:radial-gradient(white 1px,transparent 2px),radial-gradient(#ffbe65 1px,transparent 2px);background-size:63px 81px,97px 103px;opacity:.5;pointer-events:none}.envelope{position:relative;width:78%;aspect-ratio:1.45;cursor:pointer;border:0;background:linear-gradient(145deg,#ffb3dc,#e963b4);border-radius:10px;box-shadow:0 0 40px #f07ad4a0;overflow:hidden}.envelope:before{content:'';position:absolute;inset:0;clip-path:polygon(0 0,50% 60%,100% 0);background:linear-gradient(#ffd6ef,#ef7bc1);filter:drop-shadow(0 2px 3px #8c216b)}.seal{position:absolute;top:45%;left:43%;width:14%;aspect-ratio:1;border-radius:50%;background:#e9a938;display:grid;place-items:center;font-size:24px;color:#fff;box-shadow:0 0 16px #ffdf76}.heading{font-family:Georgia,serif;color:#ffe49c;text-shadow:0 0 12px #e89b33;font-size:clamp(25px,6vw,40px);margin:0}.hint{font-size:clamp(13px,3vw,18px);max-width:300px}.video{width:100%;height:100%;object-fit:contain;background:#080114}.skip{position:absolute;right:3%;bottom:5%;border:1px solid #ffd166;background:#4b186be8;color:#fff;padding:12px 16px;border-radius:24px;cursor:pointer}.missing{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:25px;background:radial-gradient(circle,#70269d,#16052d)}.missing button{border:1px solid #ffc75e;background:#ab368d;color:#fff;border-radius:30px;padding:14px 20px;font-size:16px}.notice{position:absolute;left:4%;right:4%;bottom:2%;padding:8px 10px;background:#180428e8;border:1px solid #ffa5e2;border-radius:12px;text-align:center;font-size:11px;pointer-events:none}.modal{position:absolute;inset:0;background:#100522df;display:none;place-items:center;z-index:10;padding:20px}.modal.open{display:grid}.dialog{background:#35104c;border:1px solid #ffbb66;border-radius:18px;padding:20px;max-width:340px;width:100%;display:grid;gap:12px}.dialog input{width:100%;padding:12px;border-radius:9px;border:1px solid #b995d1;background:#170723;color:white}.dialog button{padding:12px;border:0;border-radius:10px;background:#ec82bd;color:#2b0a38;font-weight:bold;cursor:pointer}.dialog .close{background:#54246d;color:white}.muted{font-size:12px;opacity:.8}a{color:#ffe0a0}
+#introBackdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}#intro .stars{z-index:0}#intro .envelope{z-index:2}#intro .heading,#intro .hint{position:relative;z-index:1}.envelope,.envelope:hover{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}.envelope::before,.envelope .seal,.envelope #customEnvelope{display:none!important}.envelope:focus-visible{outline:3px dashed #ffd166!important}#intro .stars{display:none}body:has(#intro.active) .topbar,body:has(#videoScreen.active) .topbar{display:none} 
+/* Navegação corrigida: somente a página ativa pode aparecer ou receber cliques. */
+.app > .screen { display:none !important; visibility:hidden; pointer-events:none !important; z-index:0; }
+.app > .screen.active { display:block !important; visibility:visible; pointer-events:auto !important; z-index:2; }
+.app > #intro.active { display:flex !important; }
+.app > .screen:not(.active) * { pointer-events:none !important; }
+.app > .topbar { z-index:5; }
+.app > .modal { z-index:10; }
+/* Evita que o botão de abertura continue clicável após a transição. */
+#intro:not(.active) .envelope { display:none !important; }
+</style></head><body><main class="app" id="app">
+<section class="screen active landing" id="intro"><img id="introBackdrop" src="abertura-fundo.png" alt="Fundo da abertura"><div class="stars"></div><h1 class="heading" style="z-index:1">Uma missão secreta espera por você! 🚀</h1><button class="envelope" aria-label="Toque no foguete para iniciar o vídeo" onclick="openInvitation()"><span class="seal">★</span></button><p class="hint" style="z-index:1">Toque no foguete para viajar!</p></section>
+<section class="screen" id="videoScreen"><video class="video" id="openingVideo" playsinline preload="metadata" ><source src="abertura.mp4" type="video/mp4"></video><div class="missing" id="noVideo" hidden><div><h2>🚀 Prepare-se para decolar!</h2><p>O vídeo de abertura ainda não foi adicionado.</p><button onclick="show('planetas')">Explorar o universo ✨</button></div></div><button class="skip" onclick="skipVideo()">Pular vídeo ›</button></section>
+<section class="screen" id="planetas"><img class="art" src="planetas.png" alt="Explore o Universo da Alice: quatro planetas interativos"><button class="hit" style="left:3%;top:40%;width:43%;height:23%" aria-label="Abrir planeta da festa" onclick="show('festa')"></button><button class="hit" style="left:55%;top:40%;width:42%;height:23%" aria-label="Abrir planeta dos presentes" onclick="show('presentes')"></button><button class="hit" style="left:3%;top:65%;width:43%;height:24%" aria-label="Abrir planeta da presença" onclick="show('presenca')"></button><button class="hit" style="left:55%;top:65%;width:42%;height:24%" aria-label="Abrir planeta surpresa" onclick="show('mensagem')"></button></section>
+<section class="screen" id="festa"><img class="art" src="festa.png" alt="Informações da festa da Alice"><button class="hit back" aria-label="Voltar aos planetas" onclick="show('planetas')"></button><button class="hit" style="left:5%;top:56%;width:90%;height:36%" aria-label="Abrir localização da festa" onclick="openMap()"></button></section>
+<section class="screen" id="presentes"><img class="art" src="presentes.png" alt="Sugestões de presentes: roupas 12 anos, sapato 34, jogos de tabuleiro, Lego, blocos magnéticos, papelaria fofa e livros"><button class="hit back" aria-label="Voltar aos planetas" onclick="show('planetas')"></button></section>
+<section class="screen" id="presenca"><img class="art" src="presenca.png" alt="Confirme sua presença na festa da Alice"><button class="hit back" aria-label="Voltar aos planetas" onclick="show('planetas')"></button><button class="hit" style="left:19%;top:45%;width:63%;height:10%" aria-label="Confirmar presença pelo WhatsApp" onclick="confirmPresence()"></button></section>
+<section class="screen" id="mensagem"><img class="art" src="mensagem.png" alt="Alice convida para seu aniversário surpresa de 8 anos"><button class="hit back" aria-label="Voltar aos planetas" onclick="show('planetas')"></button></section>
+<div class="topbar"><button class="small" id="musicButton" onclick="toggleMusic()" aria-label="Ativar ou desativar música">♫ Música</button><button class="small" onclick="show('planetas')" title="Ir aos planetas">🪐</button></div><audio id="bgMusic" src="musica.mp3" loop preload="none"></audio>
+<div class="modal" id="setup"><div class="dialog"><h3 style="margin:0">Configuração rápida</h3><label>WhatsApp com DDD (apenas números)<input id="phone" inputmode="numeric" placeholder="Ex.: 5521999999999"></label><label>Link do Google Maps<input id="mapUrl" placeholder="https://maps.google.com/..."></label><p class="muted">Os dados ficam somente neste navegador. Para publicar para todos, preencha as constantes CONFIG no arquivo HTML.</p><button onclick="saveSetup()">Salvar neste navegador</button><button class="close" onclick="closeSetup()">Fechar</button></div></div>
+</main><script>
+// EDITE AQUI antes de publicar (a data e o horário são textos dentro da imagem festa.png):
+const CONFIG={"whatsapp":"5521988805560","maps":"https://maps.app.goo.gl/5jqNeRrRgnuvQrSa6","mensagem":"Olá! Confirmo minha presença na festa surpresa de 8 anos da Alice! 🚀💜"};
+let current='intro',musicWanted=false;
+function show(id){
+  const next=document.getElementById(id);
+  if(!next || !next.classList.contains('screen')) return;
+  document.querySelectorAll('.app > .screen').forEach(el=>{
+    const selected=el===next;
+    el.classList.toggle('active',selected);
+    el.setAttribute('aria-hidden',selected?'false':'true');
+    if('inert' in el) el.inert=!selected;
+  });
+  current=id;
+  if(id!=='videoScreen') document.getElementById('openingVideo').pause();
+}
+let invitationOpened=false;
+function openInvitation(){
+  if(invitationOpened || current!=='intro')return;
+  invitationOpened=true;
+  show('videoScreen');
+  const v=document.getElementById('openingVideo');
+  v.currentTime=0;
+  v.play().catch(()=>{document.getElementById('noVideo').hidden=false;});
+}
+function skipVideo(){
+  if(current!=='videoScreen')return;
+  show('planetas');
+  startMusic();
+}
+const v=document.getElementById('openingVideo');v.addEventListener('ended',()=>{if(current==='videoScreen')skipVideo();});v.addEventListener('error',()=>{document.getElementById('noVideo').hidden=false;});
+function startMusic(){const a=document.getElementById('bgMusic');a.play().then(()=>{musicWanted=true;document.getElementById('musicButton').textContent='♫ Pausar';}).catch(()=>{document.getElementById('musicButton').textContent='♫ Música';});}
+function toggleMusic(){const a=document.getElementById('bgMusic');if(!a.paused){a.pause();musicWanted=false;document.getElementById('musicButton').textContent='♫ Música';}else startMusic();}
+function getPhone(){return CONFIG.whatsapp.replace(/\D/g,'');}function getMaps(){return CONFIG.maps;}
+function confirmPresence(){let n=getPhone();if(!n){openSetup();return;}window.open('https://wa.me/'+n+'?text='+encodeURIComponent(CONFIG.mensagem),'_blank','noopener');}
+function openMap(){let u=getMaps();if(!u){openSetup();return;}if(!/^https:\/\//i.test(u)){alert('Use um link HTTPS do Google Maps.');return;}window.open(u,'_blank','noopener');}
+function openSetup(){document.getElementById('phone').value=getPhone();document.getElementById('mapUrl').value=getMaps();document.getElementById('setup').classList.add('open');}
+function closeSetup(){document.getElementById('setup').classList.remove('open');}
+function saveSetup(){localStorage.setItem('alice_phone',document.getElementById('phone').value);localStorage.setItem('alice_maps',document.getElementById('mapUrl').value);closeSetup();}
+// Acesso ao painel de configuração: acrescente #config ao endereço do convite.
+if(location.hash==='#config')openSetup();
+
+</script></body></html>
