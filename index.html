@@ -17,6 +17,7 @@ body{background:#100322}.envelope{background:linear-gradient(145deg,#ffd0eb,#e96
 .app > .modal { z-index:10; }
 /* Evita que o botão de abertura continue clicável após a transição. */
 #intro:not(.active) .envelope { display:none !important; }
+#audioPermission{position:absolute;z-index:8;left:50%;bottom:4%;transform:translateX(-50%);width:max-content;max-width:92%;border:2px solid #ffd36c;border-radius:28px;background:#622078;color:white;padding:12px 18px;font-weight:700;box-shadow:0 0 20px #ef77c4;cursor:pointer}#audioPermission[hidden]{display:none!important}
 </style></head><body><main class="app" id="app">
 <section class="screen active landing" id="intro"><img id="introBackdrop" src="abertura-fundo.png" alt="Fundo da abertura"><div class="stars"></div><h1 class="heading" style="z-index:1">Uma missão secreta espera por você! 🚀</h1><button class="envelope" aria-label="Toque no foguete para iniciar o vídeo" onclick="openInvitation()"><span class="seal">★</span></button><p class="hint" style="z-index:1">Toque no foguete para viajar!</p></section>
 <section class="screen" id="videoScreen"><video class="video" id="openingVideo" playsinline preload="metadata" ><source src="abertura.mp4" type="video/mp4"></video><div class="missing" id="noVideo" hidden><div><h2>🚀 Prepare-se para decolar!</h2><p>O vídeo de abertura ainda não foi adicionado.</p><button onclick="show('planetas')">Explorar o universo ✨</button></div></div><button class="skip" onclick="skipVideo()">Pular vídeo ›</button></section>
@@ -25,12 +26,29 @@ body{background:#100322}.envelope{background:linear-gradient(145deg,#ffd0eb,#e96
 <section class="screen" id="presentes"><img class="art" src="presentes.png" alt="Sugestões de presentes: roupas 12 anos, sapato 34, jogos de tabuleiro, Lego, blocos magnéticos, papelaria fofa e livros"><button class="hit back" aria-label="Voltar aos planetas" onclick="show('planetas')"></button></section>
 <section class="screen" id="presenca"><img class="art" src="presenca.png" alt="Confirme sua presença na festa da Alice"><button class="hit back" aria-label="Voltar aos planetas" onclick="show('planetas')"></button><button class="hit" style="left:19%;top:45%;width:63%;height:10%" aria-label="Confirmar presença pelo WhatsApp" onclick="confirmPresence()"></button></section>
 <section class="screen" id="mensagem"><img class="art" src="mensagem.png" alt="Alice convida para seu aniversário surpresa de 8 anos"><button class="hit back" aria-label="Voltar aos planetas" onclick="show('planetas')"></button></section>
-<div class="topbar"><button class="small" id="musicButton" onclick="toggleMusic()" aria-label="Ativar ou desativar música">♫ Música</button><button class="small" onclick="show('planetas')" title="Ir aos planetas">🪐</button></div><audio id="bgMusic" src="musica.mp3" loop preload="none"></audio>
+<div class="topbar"><button class="small" id="musicButton" onclick="toggleMusic()" aria-label="Ativar ou desativar música">♫ Música</button><button class="small" onclick="show('planetas')" title="Ir aos planetas">🪐</button></div><audio id="bgMusic" loop preload="auto" playsinline><source src="musica.m4a" type="audio/mp4"></audio><button id="audioPermission" type="button" onclick="startMusic()" hidden>🔊 Toque para ativar a música</button>
 <div class="modal" id="setup"><div class="dialog"><h3 style="margin:0">Configuração rápida</h3><label>WhatsApp com DDD (apenas números)<input id="phone" inputmode="numeric" placeholder="Ex.: 5521999999999"></label><label>Link do Google Maps<input id="mapUrl" placeholder="https://maps.google.com/..."></label><p class="muted">Os dados ficam somente neste navegador. Para publicar para todos, preencha as constantes CONFIG no arquivo HTML.</p><button onclick="saveSetup()">Salvar neste navegador</button><button class="close" onclick="closeSetup()">Fechar</button></div></div>
 </main><script>
 // EDITE AQUI antes de publicar (a data e o horário são textos dentro da imagem festa.png):
 const CONFIG={"whatsapp":"5521988805560","maps":"https://maps.app.goo.gl/5jqNeRrRgnuvQrSa6","mensagem":"Olá! Confirmo minha presença na festa surpresa de 8 anos da Alice! 🚀💜"};
-let current='intro',musicWanted=false;
+let current='intro', musicWanted=true;
+const bgAudio=document.getElementById('bgMusic');
+const musicButton=document.getElementById('musicButton');
+const audioPermission=document.getElementById('audioPermission');
+let musicStarted=false;
+function updateMusicUI(){
+ const inPages=['planetas','festa','presentes','mensagem','presenca'].includes(current);
+ audioPermission.hidden=!inPages || !musicWanted || !bgAudio.paused;
+ musicButton.textContent=bgAudio.paused?'♫ Ativar música':'♫ Pausar';
+}
+function musicAfterVideo(){
+ // O elemento audio é único e nunca é recriado na navegação.
+ if(!musicWanted){updateMusicUI();return;}
+ bgAudio.play().then(()=>{musicStarted=true;updateMusicUI();}).catch(()=>{
+   // Safari e alguns Androids exigem novo toque após o vídeo.
+   updateMusicUI();
+ });
+}
 function show(id){
   const next=document.getElementById(id);
   if(!next || !next.classList.contains('screen')) return;
@@ -41,7 +59,9 @@ function show(id){
     if('inert' in el) el.inert=!selected;
   });
   current=id;
+  if(id==='intro'||id==='videoScreen'){bgAudio.pause();}
   if(id!=='videoScreen') document.getElementById('openingVideo').pause();
+  updateMusicUI();
 }
 let invitationOpened=false;
 function openInvitation(){
@@ -55,11 +75,18 @@ function openInvitation(){
 function skipVideo(){
   if(current!=='videoScreen')return;
   show('planetas');
-  startMusic();
+  musicAfterVideo();
 }
 const v=document.getElementById('openingVideo');v.addEventListener('ended',()=>{if(current==='videoScreen')skipVideo();});v.addEventListener('error',()=>{document.getElementById('noVideo').hidden=false;});
-function startMusic(){const a=document.getElementById('bgMusic');a.play().then(()=>{musicWanted=true;document.getElementById('musicButton').textContent='♫ Pausar';}).catch(()=>{document.getElementById('musicButton').textContent='♫ Música';});}
-function toggleMusic(){const a=document.getElementById('bgMusic');if(!a.paused){a.pause();musicWanted=false;document.getElementById('musicButton').textContent='♫ Música';}else startMusic();}
+function startMusic(){
+ musicWanted=true;
+ bgAudio.play().then(()=>{musicStarted=true;updateMusicUI();}).catch(()=>{updateMusicUI();});
+}
+function toggleMusic(){
+ if(!bgAudio.paused){bgAudio.pause();musicWanted=false;}
+ else{startMusic();return;}
+ updateMusicUI();
+}
 function getPhone(){return CONFIG.whatsapp.replace(/\D/g,'');}function getMaps(){return CONFIG.maps;}
 function confirmPresence(){let n=getPhone();if(!n){openSetup();return;}window.open('https://wa.me/'+n+'?text='+encodeURIComponent(CONFIG.mensagem),'_blank','noopener');}
 function openMap(){let u=getMaps();if(!u){openSetup();return;}if(!/^https:\/\//i.test(u)){alert('Use um link HTTPS do Google Maps.');return;}window.open(u,'_blank','noopener');}
